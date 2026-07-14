@@ -1,0 +1,470 @@
+/* Reset */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+/* Body */
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    height:100vh;
+
+    overflow:hidden;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:linear-gradient(-45deg,#240046,#5A189A,#7B2CBF,#9D4EDD);
+
+    background-size:400% 400%;
+
+    animation:bg 12s ease infinite;
+
+    color:white;
+
+}
+
+/* Animated Background */
+
+@keyframes bg{
+
+0%{
+background-position:0% 50%;
+}
+
+50%{
+background-position:100% 50%;
+}
+
+100%{
+background-position:0% 50%;
+}
+
+}
+
+/* Stars */
+
+.stars{
+
+position:absolute;
+
+width:100%;
+
+height:100%;
+
+background-image:
+radial-gradient(white 1px, transparent 1px);
+
+background-size:50px 50px;
+
+opacity:.35;
+
+animation:starsMove 40s linear infinite;
+
+}
+
+@keyframes starsMove{
+
+from{
+transform:translateY(0);
+}
+
+to{
+transform:translateY(-300px);
+}
+
+}
+
+/* Container */
+
+.container{
+
+text-align:center;
+
+z-index:10;
+
+}
+
+/* Flower Area */
+
+.flower-section{
+
+position:relative;
+
+height:320px;
+
+}
+
+/* Pink Stem */
+
+.stem{
+
+width:8px;
+
+height:0;
+
+margin:auto;
+
+background:#ff69b4;
+
+border-radius:20px;
+
+animation:growStem 3s forwards;
+
+}
+
+@keyframes growStem{
+
+0%{
+
+height:0;
+
+}
+
+100%{
+
+height:210px;
+
+}
+
+}
+
+/* Flower */
+
+.flower{
+
+position:absolute;
+
+left:50%;
+
+top:15px;
+
+width:170px;
+
+transform:translateX(-50%) scale(0);
+
+filter:drop-shadow(0 0 25px violet);
+
+animation:bloom 2.5s forwards;
+
+animation-delay:2.5s;
+
+}
+
+/* Flower Bloom */
+
+@keyframes bloom{
+
+0%{
+
+transform:translateX(-50%) scale(0);
+
+opacity:0;
+
+}
+
+70%{
+
+transform:translateX(-50%) scale(1.15);
+
+}
+
+100%{
+
+transform:translateX(-50%) scale(1);
+
+opacity:1;
+
+}
+
+}
+
+/* Floating Animation */
+
+@keyframes floatFlower{
+
+0%,100%{
+
+transform:translateX(-50%) translateY(0);
+
+}
+
+50%{
+
+transform:translateX(-50%) translateY(-8px);
+
+}
+
+}
+
+.flower{
+
+animation:
+bloom 2.5s forwards,
+floatFlower 4s ease-in-out infinite;
+
+animation-delay:
+2.5s,
+5s;
+
+}
+
+/* Heading */
+
+h1{
+
+font-size:60px;
+
+font-family:'Great Vibes',cursive;
+
+color:#FFD60A;
+
+text-shadow:0 0 20px gold;
+
+margin-top:20px;
+
+animation:fadeIn 2s;
+
+}
+
+h2{
+
+font-size:30px;
+
+margin-top:10px;
+
+color:white;
+
+animation:fadeIn 3s;
+
+}
+
+/* Button */
+
+button{
+
+margin-top:30px;
+
+padding:15px 35px;
+
+font-size:18px;
+
+border:none;
+
+border-radius:50px;
+
+cursor:pointer;
+
+background:#ff69b4;
+
+color:white;
+
+transition:.4s;
+
+box-shadow:0 0 20px #ff69b4;
+
+}
+
+button:hover{
+
+transform:scale(1.08);
+
+background:#ff1493;
+
+}
+
+/* Fade */
+
+@keyframes fadeIn{
+
+from{
+
+opacity:0;
+
+transform:translateY(30px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+
+/* Letter Popup */
+
+.letter-box{
+
+position:fixed;
+
+top:0;
+
+left:0;
+
+width:100%;
+
+height:100%;
+
+display:none;
+
+justify-content:center;
+
+align-items:center;
+
+background:rgba(0,0,0,.75);
+
+z-index:999;
+
+}
+
+.letter{
+
+width:80%;
+
+max-width:700px;
+
+background:white;
+
+padding:35px;
+
+border-radius:20px;
+
+color:#444;
+
+overflow-y:auto;
+
+max-height:80vh;
+
+box-shadow:0 0 30px violet;
+
+animation:popup .8s;
+
+}
+
+@keyframes popup{
+
+from{
+
+transform:scale(.4);
+
+opacity:0;
+
+}
+
+to{
+
+transform:scale(1);
+
+opacity:1;
+
+}
+
+}
+
+.letter h2{
+
+color:#7B2CBF;
+
+margin-bottom:20px;
+
+font-family:'Great Vibes',cursive;
+
+font-size:40px;
+
+}
+
+.letter p{
+
+line-height:30px;
+
+white-space:pre-line;
+
+font-size:18px;
+
+}
+
+/* Confetti */
+
+.confetti{
+
+position:fixed;
+
+width:10px;
+
+height:10px;
+
+border-radius:50%;
+
+animation:fall linear forwards;
+
+z-index:9999;
+
+}
+
+@keyframes fall{
+
+from{
+
+transform:translateY(-20px);
+
+}
+
+to{
+
+transform:translateY(110vh) rotate(720deg);
+
+}
+
+}
+
+/* Mobile */
+
+@media(max-width:768px){
+
+.flower{
+
+width:130px;
+
+}
+
+h1{
+
+font-size:45px;
+
+}
+
+h2{
+
+font-size:24px;
+
+}
+
+button{
+
+font-size:16px;
+
+padding:12px 28px;
+
+}
+
+.letter{
+
+width:92%;
+
+padding:25px;
+
+}
+
+}
